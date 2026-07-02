@@ -1,0 +1,16 @@
+{
+  "name": "duxing-auth-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Real email-verification backend for 笃行 DU·XING (send-code + verify).",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16"
+  }
+}

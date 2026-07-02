@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+/* ============================================================
+   笃行 DU·XING — Design Tokens
+   Warm, earthy, editorial palette. No pinks, blues or purples.
+   ============================================================ */
+@theme {
+  --color-paper: #ece4d3;
+  --color-paper-2: #e4dac4;
+  --color-paper-3: #d8ccaf;
+  --color-ink: #17140f;
+  --color-ink-2: #242019;
+  --color-ink-3: #3a342a;
+  --color-ink-soft: #6a604c;
+  --color-clay: #bd4a29;
+  --color-clay-deep: #9a3a1d;
+  --color-moss: #4f6149;
+  --color-gold: #b08327;
+  --color-cream: #f3eddf;
+
+  --font-display: "Fraunces", "Noto Serif SC", serif;
+  --font-cn: "Noto Serif SC", "Fraunces", serif;
+  --font-sans: "Instrument Sans", "Noto Serif SC", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    font-feature-settings: "ss01", "cv01";
+  }
+
+  ::selection {
+    background: var(--color-clay);
+    color: var(--color-cream);
+  }
+
+  /* Minimal, themed scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper-2);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-ink-3);
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-clay);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ============================================================
+   Utilities
+   ============================================================ */
+@layer utilities {
+  /* Film grain — gives a tactile, non-digital surface */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0.5;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+  .grain-fixed::after {
+    position: fixed;
+  }
+
+  /* Outlined editorial display text */
+  .text-outline {
+    -webkit-text-stroke: 1.4px currentColor;
+    color: transparent;
+  }
+  .text-outline-thin {
+    -webkit-text-stroke: 1px currentColor;
+    color: transparent;
+  }
+
+  /* Line-mask reveal containers */
+  .mask-line {
+    overflow: hidden;
+    display: block;
+  }
+  .mask-inner {
+    display: block;
+    will-change: transform;
+  }
+
+  .balance {
+    text-wrap: balance;
+  }
+  .pretty {
+    text-wrap: pretty;
+  }
+
+  /* Soft paper edge shadow */
+  .paper-edge {
+    box-shadow: 0 1px 0 rgba(23, 20, 15, 0.06);
+  }
+
+  /* Vertical text for editorial labels */
+  .vertical-rl {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  /* Goo filter helper */
+  .goo {
+    filter: url(#goo);
+  }
+}
+
+/* ============================================================
+   Keyframes (ambient motion)
+   ============================================================ */
+@keyframes floaty {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -18px, 0) scale(1.04); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(24px, -16px, 0); }
+  66% { transform: translate3d(-18px, 12px, 0); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scroll-hint {
+  0% { transform: translateY(0); opacity: 0; }
+  40% { opacity: 1; }
+  80% { transform: translateY(14px); opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes sun-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+
+.animate-floaty { animation: floaty 9s ease-in-out infinite; }
+.animate-drift { animation: drift 16s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 26s linear infinite; }
+.animate-marquee { animation: marquee 32s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
